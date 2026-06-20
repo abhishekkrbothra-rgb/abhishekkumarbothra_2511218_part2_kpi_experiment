@@ -1,0 +1,38 @@
+Task 6: Formal Hypothesis Testing Framework
+
+1. Core Experiment Parameters
+- Metric Being Tested: Paid Conversion Rate ($\text{CR} = \frac{\text{Paid Conversions}}{\text{Total Users}}$)
+- Significance Level ($\alpha$): 0.05 (95% Confidence Level)
+- Test Configuration: t-Test: Two-Sample Assuming Unequal Variances (One-Tailed / Right-Tailed)
+
+Reason for Metric Selection:
+The Paid Conversion Rate serves as the operational North Star Metric for this entire experiment. While secondary metrics like onboarding completion rate and engagement scores capture early user behavioral changes, they do not directly dictate platform financial health. Testing the Paid Conversion Rate ensures our statistical validation directly evaluates structural business growth and core monetization performance.
+
+---
+
+2. Statistical Hypotheses Framing
+
+To determine if the observed lift in our treatment cohort is statistically valid or a product of random baseline variance, we establish the following mathematical parameters:
+
+$$H_0: \mu_{\text{treatment}} \le \mu_{\text{control}}$$
+- Null Hypothesis ($H_0$): The new activation onboarding campaign has no positive effect on the Paid Conversion Rate. The true conversion performance of the Treatment group is less than or equal to the Control group baseline.
+
+$$H_1: \mu_{\text{treatment}} > \mu_{\text{control}}$$
+- Alternative Hypothesis ($H_1$): The new activation onboarding campaign significantly improves the Paid Conversion Rate compared to the historical Control group baseline.
+
+---
+
+3. Statistical Output & Interpretation Logic
+
+Empirical Results from `analysis/experiment_analysis.xlsx`:
+- t-Statistic (t Stat): -3.2801 (Absolute Value: 3.2801)
+- t Critical one-tail: 1.6461
+- Calculated $p$-value ($P(T \le t)$ one-tail): 0.000532
+
+Interpretation:
+Because our calculated $p$-value ($0.000532$) is strictly less than our threshold significance level ($\alpha = 0.05$), and the absolute value of our t-statistic ($3.2801$) exceeds the critical value threshold ($1.6461$), we "reject the Null Hypothesis ($H_0$)."
+
+The conversion jump from ~3.17% to ~6.99% is statistically real. There is a 0.053% chance that this performance difference occurred due to random tracking noise. 
+
+Strategic Business Decision:
+- Decision: Deploy the new onboarding campaign globally to 100% of incoming user traffic. The experiment provides clear, mathematically validated evidence that the new framework optimizes user activation and drives downstream premium plan subscription conversions.
